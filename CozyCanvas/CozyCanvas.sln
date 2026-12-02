@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36518.9 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CozyCanvas", "CozyCanvas.csproj", "{1EAC11A0-4A9B-4004-B385-C692FCBBB83F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CozyComforts", "..\CozyComforts\CozyComforts.csproj", "{37170DBE-A8AA-4D09-B3B7-D1993138D440}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1EAC11A0-4A9B-4004-B385-C692FCBBB83F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1EAC11A0-4A9B-4004-B385-C692FCBBB83F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1EAC11A0-4A9B-4004-B385-C692FCBBB83F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1EAC11A0-4A9B-4004-B385-C692FCBBB83F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{37170DBE-A8AA-4D09-B3B7-D1993138D440}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{37170DBE-A8AA-4D09-B3B7-D1993138D440}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{37170DBE-A8AA-4D09-B3B7-D1993138D440}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{37170DBE-A8AA-4D09-B3B7-D1993138D440}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {414349A5-7C2D-46D9-B479-58153A98EF1F}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,632 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net472</TargetFramework>
+		<AssemblyName>CozyCanvas</AssemblyName>
+		<RootNamespace>CozyCanvas</RootNamespace>
+		<LangVersion>latest</LangVersion>
+		<Nullable>disable</Nullable>
+		<ImplicitUsings>disable</ImplicitUsings>
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+		<DebugType>embedded</DebugType>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<NoStdLib>true</NoStdLib>
+		<DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+		<NoWarn>$(NoWarn);CS1701;CS1702</NoWarn>
+		<GamePath>C:\Program Files (x86)\Steam\steamapps\common\Cozy Campfire Club Demo</GamePath>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Compile Remove="..\libs\**" />
+		<EmbeddedResource Remove="..\libs\**" />
+		<None Remove="..\libs\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Reference Include="$(GamePath)\BepInEx\core\0Harmony.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\BepInEx\core\BepInEx.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\BepInEx\core\BepInEx.Harmony.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\BepInEx\core\BepInEx.Preloader.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\BepInEx\core\HarmonyXInterop.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\BepInEx\core\Mono.Cecil.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\BepInEx\core\Mono.Cecil.Mdb.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\BepInEx\core\Mono.Cecil.Pdb.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\BepInEx\core\Mono.Cecil.Rocks.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\BepInEx\core\MonoMod.RuntimeDetour.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\BepInEx\core\MonoMod.Utils.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Assembly-CSharp.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Autodesk.Fbx.BuildTestAssets.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Autodesk.Fbx.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Coffee.UIEffect.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Coffee.UIEffect.R.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\com.rlabrecque.steamworks.net.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Fusion.Common.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Fusion.Log.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Fusion.Realtime.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Fusion.Runtime.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Fusion.Sockets.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Fusion.Unity.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\io.sentry.unity.runtime.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\MagicaClothV2.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Mono.Security.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\mscorlib.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\NanoSockets.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\netstandard.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Newtonsoft.Json.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Photon3Unity3D.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\PhotonRealtime.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\PhotonUnityNetworking.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\PhotonUnityNetworking.Utilities.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\PhotonVoice.API.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\PhotonVoice.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\PhotonVoice.Fusion.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\PhotonVoice.PUN.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Sentry.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Sentry.Microsoft.Bcl.AsyncInterfaces.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Sentry.System.Collections.Immutable.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Sentry.System.Reflection.Metadata.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Sentry.System.Runtime.CompilerServices.Unsafe.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Sentry.System.Text.Encodings.Web.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Sentry.System.Text.Json.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Sentry.Unity.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Sentry.Unity.Native.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\System.Buffers.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\System.ComponentModel.Composition.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\System.Configuration.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\System.Core.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\System.Data.DataSetExtensions.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\System.Data.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\System.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\System.Drawing.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\System.EnterpriseServices.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\System.IO.Compression.FileSystem.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\System.IO.Hashing.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\System.Memory.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\System.Numerics.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\System.Numerics.Vectors.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\System.Runtime.CompilerServices.Unsafe.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\System.Runtime.Serialization.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\System.Security.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\System.ServiceModel.Internals.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\System.Threading.Tasks.Extensions.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\System.Transactions.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\System.Xml.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\System.Xml.Linq.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\ToonyColorsPro.Runtime.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UniTask.Addressables.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UniTask.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UniTask.DOTween.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UniTask.Linq.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UniTask.TextMeshPro.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.2D.Animation.Runtime.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.2D.Common.Runtime.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.2D.IK.Runtime.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.Animation.Rigging.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.Animation.Rigging.DocCodeExamples.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.Burst.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.Burst.Unsafe.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.Collections.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.Collections.LowLevel.ILSupport.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.Formats.Fbx.Runtime.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.InputSystem.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.InputSystem.ForUI.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.InternalAPIEngineBridge.001.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.Mathematics.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.Multiplayer.Center.Common.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.Rendering.LightTransport.Runtime.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.RenderPipeline.Universal.ShaderLibrary.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.RenderPipelines.Core.Runtime.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.RenderPipelines.Core.Runtime.Shared.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.RenderPipelines.Core.ShaderLibrary.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.RenderPipelines.GPUDriven.Runtime.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.RenderPipelines.Universal.2D.Runtime.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.RenderPipelines.Universal.Config.Runtime.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.RenderPipelines.Universal.Runtime.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.RenderPipelines.Universal.Shaders.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.Services.Analytics.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.Services.Core.Analytics.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.Services.Core.Configuration.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.Services.Core.Device.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.Services.Core.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.Services.Core.Environments.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.Services.Core.Environments.Internal.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.Services.Core.Internal.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.Services.Core.Networking.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.Services.Core.Registration.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.Services.Core.Scheduler.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.Services.Core.Telemetry.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.Services.Core.Threading.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.TextMeshPro.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.Timeline.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.VisualScripting.Antlr3.Runtime.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.VisualScripting.Core.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.VisualScripting.Flow.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\Unity.VisualScripting.State.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.AccessibilityModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.AIModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.AMDModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.AndroidJNIModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.AnimationModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.ARModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.AssetBundleModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.AudioModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.ClothModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.ClusterInputModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.ClusterRendererModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.ContentLoadModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.CoreModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.CrashReportingModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.DirectorModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.DSPGraphModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.GameCenterModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.GIModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.GraphicsStateCollectionSerializerModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.GridModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.HierarchyCoreModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.HotReloadModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.IdentifiersModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.ImageConversionModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.IMGUIModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.InputForUIModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.InputLegacyModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.InputModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.InsightsModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.JSONSerializeModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.LocalizationModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.MarshallingModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.MultiplayerModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.NVIDIAModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.ParticleSystemModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.PerformanceReportingModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.Physics2DModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.PhysicsModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.PropertiesModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.ScreenCaptureModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.ShaderVariantAnalyticsModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.SharedInternalsModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.SpriteMaskModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.SpriteShapeModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.StreamingModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.SubstanceModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.SubsystemsModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.TerrainModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.TerrainPhysicsModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.TextCoreFontEngineModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.TextCoreTextEngineModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.TextRenderingModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.TilemapModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.TLSModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.UI.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.UIElementsModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.UIModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.UmbraModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.UnityAnalyticsCommonModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.UnityAnalyticsModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.UnityConnectModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.UnityConsentModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.UnityCurlModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.UnityTestProtocolModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.UnityWebRequestAssetBundleModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.UnityWebRequestAudioModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.UnityWebRequestModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.UnityWebRequestTextureModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.UnityWebRequestWWWModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.VehiclesModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.VFXModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.VideoModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.VirtualTexturingModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.VRModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.WindModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\UnityEngine.XRModule.dll">
+		  <Private>false</Private>
+		</Reference>
+		<Reference Include="$(GamePath)\Cozy Campfire Club_Data\Managed\websocket-sharp.dll">
+		  <Private>false</Private>
+		</Reference>
+	</ItemGroup>
+
+	<ItemGroup>
+	</ItemGroup>
+
+	<Target Name="DeployToGame" AfterTargets="Build" Condition="Exists('$(GamePath)\BepInEx\plugins')">
+		<Copy SourceFiles="$(TargetPath)" DestinationFolder="$(GamePath)\BepInEx\plugins" ContinueOnError="true" />
+	</Target>
+	
+</Project>
