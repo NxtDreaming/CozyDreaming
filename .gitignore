@@ -138,3 +138,6 @@ libs/
 # Visual Studio cache and settings
 .vs/
 *.user
+
+# Release packages
+Release/

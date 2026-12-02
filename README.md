@@ -25,7 +25,7 @@
 ## Getting started
 
 1. Install [BepInEx 5](https://github.com/BepInEx/BepInEx/releases) (Mono / x64) into the game folder.
-2. Copy `CozyCanvas.dll` and `CozyComforts.dll` into `BepInEx/plugins`.
+2. Download `CozyCanvas.dll` and `CozyComforts.dll` from the latest release on the [Releases](../../releases) page and copy both into `BepInEx/plugins`. Both files are required.
 3. Start the game and open the player hub. The CozyComforts tab sits on the left side of the book.
 
 Changes are applied immediately. Settings are stored in `BepInEx/config/com.nxtdreaming.cozycomfort.cfg`.
