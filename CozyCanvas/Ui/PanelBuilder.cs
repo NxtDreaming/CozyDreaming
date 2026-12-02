@@ -109,6 +109,9 @@ namespace CozyCanvas.Ui
             dropdown.SetValueWithoutNotify(selected);
             dropdown.RefreshShownValue();
             dropdown.onValueChanged.AddListener(i => action(i));
+
+            var dropdownRect = (RectTransform)dropdown.transform;
+            dropdownRect.sizeDelta = new Vector2(160f, dropdownRect.sizeDelta.y);
             dropDownRef.AddComponent<LayoutElement>().preferredHeight = 50f;
             return dropDownRef;
         }

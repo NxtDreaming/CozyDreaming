@@ -27,7 +27,7 @@ namespace CozyComforts.Modules.LocalPlayer
 
             MainMenu.Add("Player", builder =>
             {
-                builder.AddDropdown("WalkEffect", effect.Value, value => effect.Value = value);
+                builder.AddDropdown("Walk Effect", effect.Value, value => effect.Value = value);
             });
         }
 

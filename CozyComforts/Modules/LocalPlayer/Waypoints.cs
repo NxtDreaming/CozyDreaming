@@ -32,7 +32,7 @@ namespace CozyComforts.Modules.LocalPlayer
             {
                 builder.AddButton("Save current position", () =>
                 {
-                    AddWaypoint("");
+                    AddWaypoint(""); //TODO: Name input
                     builder.Refresh();
                 });
 
@@ -51,10 +51,7 @@ namespace CozyComforts.Modules.LocalPlayer
         {
             try
             {
-                if (!File.Exists(waypointsFile))
-                {
-                    return;
-                }
+                if (!File.Exists(waypointsFile)) return;
 
                 foreach (string line in File.ReadAllLines(waypointsFile))
                 {
