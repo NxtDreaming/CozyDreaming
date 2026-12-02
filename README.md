@@ -40,6 +40,7 @@ Changes are applied immediately. Settings are stored in `BepInEx/config/com.nxtd
 
 - **Animation effects**: play the blinded, drunk or light-headed walk animation without the gameplay effect
 - **First person**: walk around with the camera at your character's eyes
+- **No drown**: swim in deep water without drowning
 - **Waypoints**: save your position and teleport back with one click, stored in a plain text file
 
 Planned: earmuffs and per-player voice volume.

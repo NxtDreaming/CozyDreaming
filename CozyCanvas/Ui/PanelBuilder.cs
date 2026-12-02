@@ -100,7 +100,10 @@ namespace CozyCanvas.Ui
         {
             var dropDownRef = Clone("GameplayUICanvas/OptionsMenu/BG/Buttons/Language");
             dropDownRef.name = $"Dropdown_{text}";
-            dropDownRef.transform.Find("Label").GetComponent<TMP_Text>().text = text;
+
+            var label = dropDownRef.transform.Find("Label");
+            label.GetComponent<TMP_Text>().text = text;
+            label.GetComponent<RectTransform>().sizeDelta += new Vector2(100, 0);
 
             var dropdown = dropDownRef.GetComponentInChildren<TMP_Dropdown>(true);
             dropdown.onValueChanged = new TMP_Dropdown.DropdownEvent();
